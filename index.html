@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Code eingeben</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  text-align: center;
+  padding-top: 100px;
+}
+input, button {
+  padding: 10px;
+  font-size: 18px;
+}
+#feedback {
+  margin-top: 20px;
+  font-size: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>🔐 Code eingeben</h1>
+
+<input type="password" id="code" placeholder="Code">
+<button onclick="checkCode()">OK</button>
+
+<div id="feedback"></div>
+
+<script>
+function checkCode() {
+  const richtig = "12141618";   // <-- DEIN CODE
+  const eingabe = document.getElementById("code").value;
+  const feedback = document.getElementById("feedback");
+
+  if (eingabe === richtig) {
+    feedback.innerHTML = "✅ RICHTIG! Notiz des Königs: Begebt euch zu einem Ort von welchen ihr die Sonne nach Norden beobachten könnt. Folgt der Sonne bis die Strahlen sich in 2 Richtungen aufteilen. Sammle alle Umschläge auf dem Weg ";
+    feedback.style.color = "green";
+  } else {
+    feedback.innerHTML = "❌ FALSCH! ";
+    feedback.style.color = "red";
+  }
+}
+</script>
+
+</body>
+</html>
